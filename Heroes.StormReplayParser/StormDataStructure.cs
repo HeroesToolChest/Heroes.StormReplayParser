@@ -36,11 +36,12 @@ public class StormDataStructure<T> : List<T>
     }
 
     /// <summary>
-    /// Gets or sets the element at the specified index. The item is added if the <paramref name="index"/>
-    /// is currently uninitialized.
+    /// Gets or sets the element at the specified index. If the <paramref name="index"/> is currently uninitialized, the list is extended to it
+    /// and any skipped indexes are set to the default value of <typeparamref name="T"/>, so an element is always at the <paramref name="index"/> it was set at.
     /// </summary>
     /// <param name="index">The zero-based index of the element to get or set.</param>
     /// <returns>The element at the specified index.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="index"/> is less than 0, or when getting, is equal to or greater than <see cref="List{T}.Count"/>.</exception>
     public new T this[int index]
     {
         get
@@ -49,7 +50,13 @@ public class StormDataStructure<T> : List<T>
         }
         set
         {
-            if (index >= Count)
+            ArgumentOutOfRangeException.ThrowIfNegative(index);
+
+            // an optional field that was not set leaves its index empty, so the fields after it keep their positions
+            while (Count < index)
+                Add(default!);
+
+            if (index == Count)
                 Add(value);
             else
                 base[index] = value;

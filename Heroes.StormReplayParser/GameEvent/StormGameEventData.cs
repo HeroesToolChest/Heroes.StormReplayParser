@@ -197,7 +197,8 @@ public class StormGameEventData
 
         for (int i = 0; i < structure.Count; i++)
         {
-            sb.Append($"\"{i}\": {structure[i].ToJson()}");
+            // an optional field that was not set is null
+            sb.Append($"\"{i}\": {structure[i]?.ToJson() ?? "null"}");
 
             if (i < structure.Count - 1)
                 sb.Append(',');

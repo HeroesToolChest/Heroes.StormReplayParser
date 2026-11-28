@@ -91,6 +91,23 @@ public class StormGameEventDataTests
     }
 
     [TestMethod]
+    public void StructureWithSkippedFieldTest()
+    {
+        // index 1 is an optional field that was not set
+        StormDataStructure<StormGameEventData> structure = new(3)
+        {
+            [0] = new StormGameEventData(5U),
+            [2] = new StormGameEventData(true),
+        };
+
+        StormGameEventData data = new(structure);
+
+        Assert.IsNull(data.Structure![1]);
+        Assert.IsTrue(data.Structure[2].Boolean);
+        Assert.AreEqual("{\"0\": \"5\",\"1\": null,\"2\": \"True\"}", data.ToJson());
+    }
+
+    [TestMethod]
     public void NullStructureTest()
     {
         StormGameEventData data = new(structure: null);

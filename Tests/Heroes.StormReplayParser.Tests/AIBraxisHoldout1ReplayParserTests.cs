@@ -1,4 +1,4 @@
-﻿namespace Heroes.StormReplayParser.Tests;
+namespace Heroes.StormReplayParser.Tests;
 
 [TestClass]
 public class AIBraxisHoldout1ReplayParserTests
@@ -19,6 +19,34 @@ public class AIBraxisHoldout1ReplayParserTests
     public void ParseResult()
     {
         Assert.AreEqual(StormReplayParseStatus.Success, _result);
+    }
+
+    [TestMethod]
+    public void CmdEventsFieldsAtTheirIndexesTest()
+    {
+        List<StormDataStructure<StormGameEventData>> cmdEvents = _stormReplay.GameEvents
+            .Where(x => x.GameEventType == StormGameEventType.SCmdEvent)
+            .Select(x => x.Data!.Structure!)
+            .ToList();
+
+        // both kinds are in the replay, so a missing m_abil is checked
+        Assert.Contains(x => x[1] is null, cmdEvents);
+        Assert.Contains(x => x[1] is not null, cmdEvents);
+
+        foreach (StormDataStructure<StormGameEventData> cmdEvent in cmdEvents)
+        {
+            // m_abil is null when it is not set, so m_data stays at index 2
+            if (cmdEvent[1] is not null)
+            {
+                StormDataStructure<StormGameEventData> abil = cmdEvent[1].Structure!;
+
+                Assert.IsLessThanOrEqualTo(ushort.MaxValue, abil[0].UnsignedInteger32!.Value); // m_abilLink
+                Assert.IsLessThan(32U, abil[1].UnsignedInteger32!.Value); // m_abilCmdIndex
+            }
+
+            Assert.IsGreaterThanOrEqualTo(5, cmdEvent.Count);
+            Assert.IsNotNull(cmdEvent[4].UnsignedInteger32); // m_sequence
+        }
     }
 
     [TestMethod]
