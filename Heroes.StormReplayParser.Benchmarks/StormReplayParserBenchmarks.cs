@@ -1,4 +1,4 @@
-﻿using BenchmarkDotNet.Jobs;
+using BenchmarkDotNet.Jobs;
 
 namespace Heroes.StormReplayParser.Benchmarks;
 
@@ -26,6 +26,7 @@ public class StormReplayParserBenchmarks
     {
         _ = StormReplay.Parse(Path.Join(_replaysFolder, _replayFile), new ParseOptions());
     }
+
     [Benchmark]
     public void ParseReplay1WithLicenseGen()
     {
