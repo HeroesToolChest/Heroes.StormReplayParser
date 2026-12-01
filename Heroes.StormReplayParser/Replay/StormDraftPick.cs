@@ -1,15 +1,10 @@
-﻿namespace Heroes.StormReplayParser.Replay;
+namespace Heroes.StormReplayParser.Replay;
 
 /// <summary>
 /// Contains the properties for the draft pick.
 /// </summary>
 public class StormDraftPick
 {
-#if NET10_0_OR_GREATER
-#else
-    private StormTeam _team;
-#endif
-
     /// <summary>
     /// Gets or sets the id of the selected hero.
     /// <para>
@@ -28,7 +23,6 @@ public class StormDraftPick
     /// </summary>
     public StormTeam Team
     {
-#if NET10_0_OR_GREATER
         get
         {
             if (Player is null)
@@ -37,19 +31,6 @@ public class StormDraftPick
                 return Player.Team;
         }
         set;
-#else
-        get
-        {
-            if (Player is null)
-                return _team;
-            else
-                return Player.Team;
-        }
-        set
-        {
-            _team = value;
-        }
-#endif
     }
 
     /// <summary>

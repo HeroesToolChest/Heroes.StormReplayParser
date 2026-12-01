@@ -1,4 +1,4 @@
-﻿namespace Heroes.StormReplayParser.Player;
+namespace Heroes.StormReplayParser.Player;
 
 /// <summary>
 /// Contains the properties for a player.
@@ -7,10 +7,6 @@ public class StormPlayer
 {
     private Func<int, ScoreResult>? _scoreResult;
     private int? _player;
-#if NET10_0_OR_GREATER
-#else
-    private int? _accountLevel;
-#endif
 
     /// <summary>
     /// Gets or sets the player's name.
@@ -98,13 +94,8 @@ public class StormPlayer
     /// </summary>
     public int? AccountLevel
     {
-#if NET10_0_OR_GREATER
         get;
         set => field = value == 0 ? null : value;
-#else
-        get => _accountLevel;
-        set => _accountLevel = value == 0 ? null : value;
-#endif
     }
 
     /// <summary>

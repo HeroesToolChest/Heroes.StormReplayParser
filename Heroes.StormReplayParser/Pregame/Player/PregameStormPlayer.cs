@@ -1,15 +1,10 @@
-﻿namespace Heroes.StormReplayParser.Pregame.Player;
+namespace Heroes.StormReplayParser.Pregame.Player;
 
 /// <summary>
 /// Contains the properties for a player during the pregame.
 /// </summary>
 public class PregameStormPlayer
 {
-#if NET10_0_OR_GREATER
-#else
-    private int? _accountLevel = null;
-#endif
-
     /// <summary>
     /// Gets the player's name.
     /// <para>See <see cref="BattleTagName"/> for full battletag name.</para>
@@ -93,13 +88,8 @@ public class PregameStormPlayer
     /// </summary>
     public int? AccountLevel
     {
-#if NET10_0_OR_GREATER
         get;
         set => field = value == 0 ? null : value;
-#else
-        get => _accountLevel;
-        set => _accountLevel = value == 0 ? null : value;
-#endif
     }
 
     /// <summary>
