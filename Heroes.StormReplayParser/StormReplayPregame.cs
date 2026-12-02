@@ -42,6 +42,19 @@ public partial class StormReplayPregame
     public string? MapTitle { get; set; }
 
     /// <summary>
+    /// Gets or sets the Battle.net document id of the map. Together with <see cref="MapDocumentRegion"/>, this identifies the map without the Battle.net cache.
+    /// <para>
+    /// It stays the same across builds, but the same map has a different document id in each region, and PTR document ids are not stable.
+    /// </para>
+    /// </summary>
+    public int? MapDocumentId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the region of the map's Battle.net document, from the map's cache handle.
+    /// </summary>
+    public StormRegion MapDocumentRegion { get; set; } = StormRegion.Unknown;
+
+    /// <summary>
     /// Gets or sets the speed the game was played at.
     /// </summary>
     public StormGameSpeed GameSpeed { get; set; } = StormGameSpeed.Unknown;

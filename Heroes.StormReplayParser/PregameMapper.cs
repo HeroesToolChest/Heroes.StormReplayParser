@@ -7,6 +7,9 @@ internal static class PregameMapper
         replay.LicenseIdCatalog = pregameReplay.LicenseIdCatalog;
         replay.IsBattleLobbyPlayerInfoParsed = pregameReplay.IsBattleLobbyPlayerInfoParsed;
 
+        replay.MapInfo.DocumentId = pregameReplay.MapDocumentId;
+        replay.MapInfo.DocumentRegion = pregameReplay.MapDocumentRegion;
+
         int userIndex = 0;
         for (int slotIndex = userIndex; slotIndex < pregameReplay.ClientListByWorkingSetSlotID.Length; slotIndex++)
         {

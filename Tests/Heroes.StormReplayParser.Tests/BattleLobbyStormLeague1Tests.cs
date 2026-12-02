@@ -45,6 +45,13 @@ public class BattleLobbyStormLeague1Tests
     }
 
     [TestMethod]
+    public void MapDocumentTest()
+    {
+        Assert.AreEqual(280577, _stormReplay.MapDocumentId);
+        Assert.AreEqual(StormRegion.US, _stormReplay.MapDocumentRegion);
+    }
+
+    [TestMethod]
     public void PlayerTest()
     {
         PregameStormPlayer player4 = _stormReplay.StormPlayers.ToList()[4];

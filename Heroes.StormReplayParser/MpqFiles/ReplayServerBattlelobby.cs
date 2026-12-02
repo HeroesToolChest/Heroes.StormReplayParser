@@ -45,7 +45,11 @@ internal static class ReplayServerBattlelobby
 
         for (int i = 0; i < s2maCacheHandleLength; i++)
         {
-            _ = new StormS2mFiles(ref bitReader);
+            StormS2mFiles s2maFile = new(ref bitReader);
+
+            // the map is last, its cache handle has the region of its Battle.net document
+            if (i == s2maCacheHandleLength - 1)
+                replay.MapDocumentRegion = s2maFile.Region;
         }
 
         /* Attribute section, the attribute definitions of all the mods (s2mh) */
@@ -200,8 +204,11 @@ internal static class ReplayServerBattlelobby
 
         for (int i = 0; i < usedModsLength; i++)
         {
-            bitReader.ReadBits(32); // document id
-            bitReader.ReadBits(32); // version
+            // Battle.net document id, the same across builds but different in each region
+            // the map is last, so its document id identifies the map
+            replay.MapDocumentId = (int)bitReader.ReadBits(32);
+
+            bitReader.ReadBits(32); // version, major << 16 | minor
             bitReader.ReadBits(4); // priority, 2 for the mods, 0 for the map
         }
 
@@ -465,6 +472,9 @@ internal static class ReplayServerBattlelobby
         // older, just end here
         if (replay.ReplayBuild < 89754)
         {
+            if (pregameMode)
+                SetPregameMapInfo(replay, battleNetCachePaths, s2mvFiles);
+
             replay.IsBattleLobbyPlayerInfoParsed = true;
             return;
         }
@@ -583,15 +593,18 @@ internal static class ReplayServerBattlelobby
             bitReader.ReadBitArray(2);
 
         if (pregameMode)
-        {
-            (string? MapLink, string? MapTitle)? mapInfo = GetMapInfo(battleNetCachePaths.Last(), s2mvFiles.Last());
-            replay.MapLink = mapInfo?.MapLink;
-            replay.MapTitle = mapInfo?.MapTitle;
-
-            replay.MapId = GetMapId(battleNetCachePaths.Last());
-        }
+            SetPregameMapInfo(replay, battleNetCachePaths, s2mvFiles);
 
         replay.IsBattleLobbyPlayerInfoParsed = true;
+    }
+
+    private static void SetPregameMapInfo(StormReplayPregame replay, List<string> battleNetCachePaths, List<StormS2mFiles> s2mvFiles)
+    {
+        (string? MapLink, string? MapTitle)? mapInfo = GetMapInfo(battleNetCachePaths.Last(), s2mvFiles.Last());
+        replay.MapLink = mapInfo?.MapLink;
+        replay.MapTitle = mapInfo?.MapTitle;
+
+        replay.MapId = GetMapId(battleNetCachePaths.Last());
     }
 
     private static void ReadLobbyStringReference(ref BitReader bitReader) => _ = new LobbyStringReference(ref bitReader);

@@ -816,6 +816,13 @@ public class VolskayaFoundry1ReplayParserTests
     }
 
     [TestMethod]
+    public void MapDocumentTest()
+    {
+        Assert.AreEqual(280553, _stormReplay.MapInfo.DocumentId);
+        Assert.AreEqual(StormRegion.US, _stormReplay.MapInfo.DocumentRegion);
+    }
+
+    [TestMethod]
     public void ReplayOwnerTest()
     {
         StormPlayer? owner = _stormReplay.Owner;

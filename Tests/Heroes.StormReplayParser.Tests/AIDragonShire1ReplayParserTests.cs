@@ -283,6 +283,13 @@ public class AIDragonShire1ReplayParserTests
     }
 
     [TestMethod]
+    public void MapDocumentTest()
+    {
+        Assert.AreEqual(243571, _stormReplay.MapInfo.DocumentId);
+        Assert.AreEqual(StormRegion.US, _stormReplay.MapInfo.DocumentRegion);
+    }
+
+    [TestMethod]
     public void GameEventsTest()
     {
         Assert.HasCount(7046, _stormReplay.GameEvents);

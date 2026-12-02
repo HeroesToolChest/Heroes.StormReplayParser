@@ -24,6 +24,19 @@ public class StormMapInfo
     /// </summary>
     public Point MapSize { get; set; }
 
+    /// <summary>
+    /// Gets or sets the Battle.net document id of the map. Together with <see cref="DocumentRegion"/>, this identifies the map.
+    /// <para>
+    /// It stays the same across builds, but the same map has a different document id in each region, and PTR document ids are not stable.
+    /// </para>
+    /// </summary>
+    public int? DocumentId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the region of the map's Battle.net document, from the map's cache handle.
+    /// </summary>
+    public StormRegion DocumentRegion { get; set; } = StormRegion.Unknown;
+
     /// <inheritdoc/>
     public override string ToString()
     {
