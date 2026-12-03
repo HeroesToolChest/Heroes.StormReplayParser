@@ -118,6 +118,7 @@ Tracker event parsing provides the following:
 Game event parsing provides the following:
 - Talent slot ids and timestamps (`HeroTalent.TalentSlotId`, `HeroTalent.Timestamp`)
 - Player disconnects (`StormPlayer.PlayerDisconnects`)
+- Player ability commands (`StormPlayer.AbilityCommands`)
 - Whether players are on a Mac (`StormPlayer.IsPlatformMac`)
 - Team chat messages of both teams (`StormReplay.TeamChatMessages`)
 - All of the game events (`StormReplay.GameEvents`), if `ShouldKeepGameEvents` is `true`
@@ -247,6 +248,8 @@ Each `PlayerLoadout` item (skin, mount, banner, spray, announcer pack, and voice
 The license ids are numbers, so they are matched to the game data by the `License` value of the `CReward` type elements, such as `CRewardHero`, `CRewardSkin`, and `CRewardPortrait`. The reward license data of Heroes Data Parser has the license id of each of these elements. A license id can belong to more than one element.
 
 The portrait and portrait border unlockable ids (`StormPlayer.PortraitUnlockableId`, `StormPlayer.PortraitBorderUnlockableId`) are not from the game data, but from the unlockable files (`.unlk`) of the Battle.net cache.
+
+The ability commands (`StormPlayer.AbilityCommands`) do not have ids. `AbilityCommand.AbilLink` is an index that the game gives each ability link while it loads the game data, starting at `0`, so the same index can be a different ability in a different build or on a different map. `AbilityCommand.AbilCmdIndex` is the position of the command in the list of commands of the ability's class, so it is usually `0` for the `Execute` command.
 
 ## Developing
 To build and compile the code, it is recommended to use the latest version of [Visual Studio 2026 or Visual Studio Code](https://visualstudio.microsoft.com/downloads/).
