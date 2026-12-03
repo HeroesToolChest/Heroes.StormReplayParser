@@ -47,6 +47,9 @@ public class GameEventsNotKeptTests
             Assert.AreSequenceEqual(
                 expectedPlayers[i].PlayerDisconnects.Select(x => $"{x.From} {x.To} {x.LeaveReason}").ToList(),
                 players[i].PlayerDisconnects.Select(x => $"{x.From} {x.To} {x.LeaveReason}").ToList());
+            Assert.AreSequenceEqual(
+                expectedPlayers[i].AbilityCommands.Select(x => $"{x.Timestamp} {x.AbilLink} {x.AbilCmdIndex}").ToList(),
+                players[i].AbilityCommands.Select(x => $"{x.Timestamp} {x.AbilLink} {x.AbilCmdIndex}").ToList());
         }
     }
 }

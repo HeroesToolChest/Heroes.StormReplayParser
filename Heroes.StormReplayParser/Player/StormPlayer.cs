@@ -194,6 +194,19 @@ public class StormPlayer
     public IReadOnlyList<PlayerDisconnect> PlayerDisconnects => PlayerDisconnectsInternal.AsReadOnly();
 
     /// <summary>
+    /// Gets the ability commands that the player issued, in the order they were issued.
+    /// <para>
+    /// These are from the <see cref="GameEvent.StormGameEventType.SCmdEvent"/> game events that have an ability, so commands without one (e.g. moving) are not included.
+    /// The sender of the command is the player, so it is also the ability of a unit the player controls that is not their hero (e.g. a vehicle).
+    /// Computer players do not issue them.
+    /// </para>
+    /// <para>
+    /// This requires <see cref="ParseOptions.ShouldParseGameEvents"/>, but not <see cref="ParseOptions.ShouldKeepGameEvents"/>. If it is <see langword="false"/>, this will be empty.
+    /// </para>
+    /// </summary>
+    public IReadOnlyList<AbilityCommand> AbilityCommands => AbilityCommandsInternal.AsReadOnly();
+
+    /// <summary>
     /// Gets the amount of match awards.
     /// <para>
     /// This requires <see cref="ParseOptions.ShouldParseTrackerEvents"/>. If it is <see langword="false"/>, this will be <see langword="null"/>.
@@ -221,6 +234,9 @@ public class StormPlayer
 
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     internal List<PlayerDisconnect> PlayerDisconnectsInternal { get; set; } = [];
+
+    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    internal List<AbilityCommand> AbilityCommandsInternal { get; set; } = [];
 
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     internal int TalentSetCount { get; set; } = 0;

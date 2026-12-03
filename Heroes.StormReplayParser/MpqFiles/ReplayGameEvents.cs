@@ -317,6 +317,10 @@ internal static class ReplayGameEvents
                     }
 
                     gameEvent = new StormGameEvent(player, timeStamp, gameEventType, new StormGameEventData(structure));
+
+                    if (player is not null && structure[1] is not null)
+                        AddPlayerAbilityCommand(player, gameEvent.Value);
+
                     break;
                 case StormGameEventType.SSelectionDeltaEvent:
                     structure = new StormDataStructure<StormGameEventData>(2)
@@ -1185,6 +1189,19 @@ internal static class ReplayGameEvents
         player.TalentsInternal.Add(new HeroTalent()
         {
             TalentSlotId = (int?)gameEvent.Data!.Structure![0].UnsignedInteger32,
+            Timestamp = gameEvent.Timestamp,
+        });
+    }
+
+    // m_abil of a SCmdEvent: m_abilLink, m_abilCmdIndex, m_abilCmdData (optional)
+    private static void AddPlayerAbilityCommand(StormPlayer player, StormGameEvent gameEvent)
+    {
+        StormDataStructure<StormGameEventData> abil = gameEvent.Data!.Structure![1].Structure!;
+
+        player.AbilityCommandsInternal.Add(new AbilityCommand()
+        {
+            AbilLink = (int)abil[0].UnsignedInteger32!.Value,
+            AbilCmdIndex = (int)abil[1].UnsignedInteger32!.Value,
             Timestamp = gameEvent.Timestamp,
         });
     }
