@@ -1,4 +1,4 @@
-using BenchmarkDotNet.Jobs;
+﻿using BenchmarkDotNet.Jobs;
 
 namespace Heroes.StormReplayParser.Benchmarks;
 
@@ -16,10 +16,10 @@ public class StormReplayParserBenchmarks
 
     // | Method                                 | Mean      | Error     | StdDev    | Median    | Gen0       | Gen1       | Gen2      | Allocated |
     // |--------------------------------------- |----------:|----------:|----------:|----------:|-----------:|-----------:|----------:|----------:|
-    // | ParseReplay1                           |  82.18 ms |  1.628 ms |  2.674 ms |  83.57 ms |  3285.7143 |  3142.8571 | 1142.8571 |  45.87 MB |
-    // | ParseReplay1WithLicenseGen             |  82.96 ms |  1.617 ms |  2.102 ms |  82.73 ms |  3333.3333 |  3166.6667 | 1000.0000 |  46.55 MB |
-    // | ParseReplayNonSingleUnit               | 778.65 ms | 13.256 ms | 12.400 ms | 776.28 ms | 27000.0000 | 26000.0000 | 4000.0000 | 375.85 MB |
-    // | ParseReplayNonSingleUnitWithLicenseGen | 773.08 ms |  8.634 ms |  8.076 ms | 771.31 ms | 27000.0000 | 26000.0000 | 4000.0000 | 376.33 MB |
+    // | ParseReplay1                           |  56.59 ms |  1.118 ms |  1.773 ms |  56.59 ms |  2111.1111 |  2000.0000 |  666.6667 |  27.66 MB |
+    // | ParseReplay1WithLicenseGen             |  56.87 ms |  1.121 ms |  1.873 ms |  57.91 ms |  2222.2222 |  2111.1111 |  666.6667 |  28.34 MB |
+    // | ParseReplayNonSingleUnit               | 386.16 ms |  1.574 ms |  1.314 ms | 386.63 ms | 17000.0000 | 16000.0000 | 3000.0000 | 235.75 MB |
+    // | ParseReplayNonSingleUnitWithLicenseGen | 380.29 ms |  6.761 ms |  9.478 ms | 382.03 ms | 17000.0000 | 16000.0000 | 3000.0000 | 236.24 MB |
 
     [Benchmark]
     public void ParseReplay1()
