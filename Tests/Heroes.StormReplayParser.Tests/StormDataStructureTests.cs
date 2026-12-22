@@ -75,7 +75,7 @@ public class StormDataStructureTests
             [3] = 4,
         };
 
-        CollectionAssert.AreEqual(new[] { 1, 0, 0, 4 }, structure);
+        Assert.AreSequenceEqual(new[] { 1, 0, 0, 4 }, structure);
     }
 
     [TestMethod]

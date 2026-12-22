@@ -49,7 +49,7 @@ public class AbilityCommandsTests
         IReadOnlyList<AbilityCommand> abilityCommands = brightwing.AbilityCommands;
 
         Assert.HasCount(569, abilityCommands);
-        Assert.AreEqual(10, abilityCommands.Select(x => x.AbilLink).Distinct().Count());
+        Assert.HasCount(10, abilityCommands.Select(x => x.AbilLink).Distinct());
 
         Assert.AreEqual(271, abilityCommands[0].AbilLink);
         Assert.AreEqual(0, abilityCommands[0].AbilCmdIndex);

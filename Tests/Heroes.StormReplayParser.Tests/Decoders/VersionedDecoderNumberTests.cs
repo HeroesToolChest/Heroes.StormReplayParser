@@ -13,7 +13,7 @@ public class VersionedDecoderNumberTests
         VersionedDecoder decoder = Decode(bytes);
 
         Assert.AreEqual(expected, decoder.GetValueAsUInt32());
-        CollectionAssert.AreEqual(bytes[1..], decoder.Value);
+        Assert.AreSequenceEqual(bytes[1..], decoder.Value);
 
         // the value still has to be correct after the bytes were requested
         Assert.AreEqual(expected, decoder.GetValueAsUInt32());
@@ -30,7 +30,7 @@ public class VersionedDecoderNumberTests
         VersionedDecoder decoder = Decode([0x08, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08]);
 
         Assert.AreEqual(0x0102030405060708L, decoder.GetValueAsInt64());
-        CollectionAssert.AreEqual(new byte[] { 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08 }, decoder.Value);
+        Assert.AreSequenceEqual(new byte[] { 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08 }, decoder.Value);
     }
 
     [TestMethod]
@@ -48,7 +48,7 @@ public class VersionedDecoderNumberTests
         Assert.AreEqual(1L << (6 + (7 * (length - 2))), decoder.GetValueAsInt64());
         Assert.AreEqual(decoder.GetValueAsInt64().ToString(), decoder.ToString());
         Assert.AreEqual(decoder.GetValueAsInt64().ToString(), decoder.ToJson());
-        CollectionAssert.AreEqual(value, decoder.Value);
+        Assert.AreSequenceEqual(value, decoder.Value);
         Assert.ThrowsExactly<ArithmeticException>(() => decoder.GetValueAsUInt32());
     }
 
@@ -58,7 +58,7 @@ public class VersionedDecoderNumberTests
         VersionedDecoder decoder = Decode([0x03, 0x04, 0x06, 0x07]);
 
         Assert.AreEqual(2U, decoder.GetValueAsUInt32());
-        CollectionAssert.AreEqual(new byte[] { 0x04 }, decoder.Value);
+        Assert.AreSequenceEqual(new byte[] { 0x04 }, decoder.Value);
         Assert.AreEqual(7U, decoder.ChoiceData!.GetValueAsUInt32());
         Assert.IsNull(decoder.OptionalData);
     }
