@@ -65,6 +65,8 @@ internal static class ReplayServerBattlelobby
             uint attributeValueLength = bitReader.ReadBits(12);
             uint? valueModexIndex = null;
 
+            lobbyAttribute.Values.EnsureCapacity((int)attributeValueLength);
+
             for (int j = 0; j < attributeValueLength; j++)
             {
                 LobbyAttributeValue lobbyAttributeValue = new(ref bitReader, bitReader.ReadStringFromUnalignedBytes(4));
@@ -92,6 +94,8 @@ internal static class ReplayServerBattlelobby
                 lobbyAttribute.EnabledEventType = (ReplayAttributeEventType)bitReader.ReadInt32Unaligned();
 
                 uint enabledAttributeValueLength = bitReader.ReadBits(12);
+
+                lobbyAttribute.EnabledValues.EnsureCapacity(lobbyAttribute.EnabledValues.Count + (int)enabledAttributeValueLength);
 
                 for (int k = 0; k < enabledAttributeValueLength; k++)
                 {

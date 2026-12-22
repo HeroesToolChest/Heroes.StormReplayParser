@@ -11,15 +11,7 @@ internal readonly struct StormS2mFiles
         else
             Region = StormRegion.Unknown;
 
-        ReadOnlySpan<byte> hashOfFile = bitReader.ReadAlignedBytes(32);
-
-        StringBuilder hexString = new(hashOfFile.Length * 2);
-        foreach (byte b in hashOfFile)
-        {
-            hexString.AppendFormat("{0:x2}", b);
-        }
-
-        FileName = hexString.ToString();
+        FileName = Convert.ToHexStringLower(bitReader.ReadAlignedBytes(32));
     }
 
     public string FileType { get; }

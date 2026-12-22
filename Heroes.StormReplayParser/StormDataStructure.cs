@@ -50,6 +50,13 @@ public class StormDataStructure<T> : List<T>
         }
         set
         {
+            // the fields are nearly always set in order
+            if (index == Count)
+            {
+                Add(value);
+                return;
+            }
+
             ArgumentOutOfRangeException.ThrowIfNegative(index);
 
             // an optional field that was not set leaves its index empty, so the fields after it keep their positions

@@ -5,8 +5,9 @@
 /// </summary>
 public class StormGameEventData
 {
-    private readonly ulong _value;
-    private readonly object? _reference;
+    // there can be hundreds of thousands of these in a replay, so the fields are kept small
+    private readonly uint _value;
+    private readonly object? _reference; // also has the 64-bit value, as it doesn't fit in _value
 
     /// <summary>
     /// Initializes a new instance of the <see cref="StormGameEventData"/> class.
@@ -15,7 +16,7 @@ public class StormGameEventData
     public StormGameEventData(bool value)
     {
         DataType = StormGameEventDataType.Bool;
-        _value = value ? 1UL : 0UL;
+        _value = value ? 1U : 0U;
     }
 
     /// <summary>
@@ -45,7 +46,7 @@ public class StormGameEventData
     public StormGameEventData(ulong value)
     {
         DataType = StormGameEventDataType.UnsignedInteger64;
-        _value = value;
+        _reference = value;
     }
 
     /// <summary>
@@ -116,12 +117,12 @@ public class StormGameEventData
     /// <summary>
     /// Gets the 32-bit unsigned integer.
     /// </summary>
-    public uint? UnsignedInteger32 => DataType == StormGameEventDataType.UnsignedInteger32 ? (uint)_value : null;
+    public uint? UnsignedInteger32 => DataType == StormGameEventDataType.UnsignedInteger32 ? _value : null;
 
     /// <summary>
     /// Gets the 64-bit unsigned integer.
     /// </summary>
-    public ulong? UnsignedInteger64 => DataType == StormGameEventDataType.UnsignedInteger64 ? _value : null;
+    public ulong? UnsignedInteger64 => DataType == StormGameEventDataType.UnsignedInteger64 ? (ulong)_reference! : null;
 
     /// <summary>
     /// Gets the array.
