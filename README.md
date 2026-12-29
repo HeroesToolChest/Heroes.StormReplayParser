@@ -233,6 +233,7 @@ Besides the battlelobby file, a `ParsePregameOptions` may also be passed in.
 ## Data References
 Some data returned will be references to the game data, such as the ids and attribute ids of heroes, talents, and loadout items. Such data can be obtained from [Heroes Data Parser](https://github.com/HeroesToolChest/HeroesDataParser). From there other resource links can be found.
 
+### Game Data Ids
 Examples, from a build 98348 replay of a player playing Arthas:
 
 | Property | Game data value | Example |
@@ -249,12 +250,16 @@ Examples, from a build 98348 replay of a player playing Arthas:
 
 Each `PlayerLoadout` item (skin, mount, banner, spray, announcer pack, and voice line) has both an id and an attribute id. The `PregamePlayerLoadout` of a battlelobby file only has the attribute ids, such as `PregamePlayerLoadout.MountAndMountTintAttributeId`.
 
+### Reward License Ids
 The license ids are numbers, so they are matched to the game data by the `License` value of the `CReward` type elements, such as `CRewardHero`, `CRewardSkin`, and `CRewardPortrait`. The reward license data of Heroes Data Parser has the license id of each of these elements. A license id can belong to more than one element.
 
+### Portrait Unlockable Ids
 The portrait and portrait border unlockable ids (`StormPlayer.PortraitUnlockableId`, `StormPlayer.PortraitBorderUnlockableId`) are not from the game data, but from the unlockable files (`.unlk`) of the Battle.net cache.
 
+### Map Document Ids
 The map document id and region (`StormMapInfo.DocumentId`, `StormMapInfo.DocumentRegion`, and for a battlelobby file, `StormReplayPregame.MapDocumentId`, `StormReplayPregame.MapDocumentRegion`) are not from the game data, but from the map's Battle.net document. Together they identify the map without the Battle.net cache. The document id stays the same across builds, but the same map has a different document id in each region, so the id must be matched with its region. PTR document ids are not stable.
 
+### Ability Commands
 The ability commands (`StormPlayer.AbilityCommands`) do not have ids. `AbilityCommand.AbilLink` is an index that the game gives each ability link while it loads the game data, starting at `0`, so the same index can be a different ability in a different build or on a different map. `AbilityCommand.AbilCmdIndex` is the position of the command in the list of commands of the ability's class, so it is usually `0` for the `Execute` command.
 
 ## Developing
